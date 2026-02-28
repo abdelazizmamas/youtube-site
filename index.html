@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moroccan Futsal – أرشيف شامل</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+        :root{
+            --bg:#0f0f0f;--surf:#181818;--card:#212121;--border:#2a2a2a;
+            --accent:#e60000;--accent2:#ff4444;--text:#f1f1f1;--muted:#888;
+            --gold:#f5c518;--green:#4caf50;--sidebar:240px;--r:9px;
+        }
+        html{scroll-behavior:smooth;}
+        body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+        a{color:inherit;text-decoration:none;}
+
+        /* ═══ HEADER ═══ */
+        header{background:linear-gradient(135deg,#1a0000 0%,#0f0f0f 100%);
+               border-bottom:2px solid #2a0000;position:sticky;top:0;z-index:200;}
+        .hdr{max-width:100%;padding:0 16px;display:flex;align-items:center;gap:12px;height:58px;}
+        .logo{display:flex;align-items:center;gap:10px;flex-shrink:0;white-space:nowrap;}
+        .logo-icon{width:38px;height:38px;background:var(--accent);border-radius:8px;
+                   display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+        .logo-icon svg{width:19px;height:19px;fill:#fff;}
+        .logo-name{font-size:16px;font-weight:900;line-height:1.1;}
+        .logo-name span{color:var(--accent);}
+        .logo-sub{font-size:10px;color:#aaa;}
+        .search-bar{flex:1;max-width:480px;position:relative;}
+        .search-bar input{width:100%;background:rgba(255,255,255,.08);
+            border:1.5px solid var(--border);border-radius:50px;
+            padding:8px 16px 8px 42px;color:#fff;
+            font-family:'Cairo',sans-serif;font-size:14px;outline:none;transition:border .2s;}
+        .search-bar input:focus{border-color:var(--accent);}
+        .search-bar input::placeholder{color:var(--muted);}
+        .s-ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);}
+        .search-res{position:absolute;left:44px;top:50%;transform:translateY(-50%);
+            font-size:11px;color:var(--accent);font-weight:700;pointer-events:none;display:none;}
+        .hdr-end{margin-right:auto;display:flex;align-items:center;gap:8px;}
+        .hdr-btn{background:rgba(255,255,255,.07);border:1px solid var(--border);
+            color:var(--text);padding:6px 14px;border-radius:50px;
+            font-family:'Cairo',sans-serif;font-size:12px;cursor:pointer;
+            transition:all .2s;white-space:nowrap;}
+        .hdr-btn:hover{background:var(--accent);border-color:var(--accent);color:#fff;}
+        .hdr-btn.accent{background:var(--accent);border-color:var(--accent);color:#fff;}
+        .hdr-btn.accent:hover{background:#b00;}
+
+        /* ═══ BODY LAYOUT ═══ */
+        .page-body{display:flex;align-items:flex-start;max-width:1600px;margin:0 auto;
+                   padding:0;min-height:calc(100vh - 58px);}
+
+        /* ═══ SIDEBAR ═══ */
+        .sidebar{width:var(--sidebar);flex-shrink:0;
+                 background:var(--surf);border-left:1px solid var(--border);
+                 position:sticky;top:58px;height:calc(100vh - 58px);
+                 overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;
+                 scrollbar-color:var(--border) transparent;padding-bottom:24px;}
+        .sidebar::-webkit-scrollbar{width:4px;}
+        .sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px;}
+
+        .sb-logo{padding:14px 14px 10px;border-bottom:1px solid var(--border);}
+        .sb-logo span{display:block;font-size:9px;color:var(--muted);margin-bottom:4px;letter-spacing:.3px;}
+        .sb-logo strong{font-size:12px;font-weight:700;color:var(--text);}
+
+        .sb-section{padding:8px 0 2px;}
+        .sb-label{font-size:10px;color:#bbb;font-weight:800;letter-spacing:.6px;
+                  padding:0 14px 4px;text-transform:uppercase;}
+        .sb-item{display:flex;align-items:center;gap:8px;padding:9px 14px;
+                 cursor:pointer;transition:background .15s,color .15s;
+                 font-size:13px;color:#ddd;border-right:3px solid transparent;
+                 position:relative;user-select:none;font-weight:500;}
+        .sb-item:hover{background:rgba(255,255,255,.05);color:var(--text);}
+        .sb-item.active{background:rgba(230,0,0,.12);color:var(--accent);
+                        border-right-color:var(--accent);font-weight:700;}
+        .sb-item .icon{font-size:14px;flex-shrink:0;width:18px;text-align:center;}
+        .sb-item .cnt{margin-right:auto;background:rgba(255,255,255,.07);
+            border-radius:50px;font-size:9px;padding:1px 7px;min-width:22px;
+            text-align:center;color:var(--muted);}
+        .sb-item.active .cnt{background:rgba(230,0,0,.15);color:var(--accent);}
+        .sb-divider{height:1px;background:var(--border);margin:6px 14px;}
+
+        /* stats block in sidebar */
+        .sb-stats{padding:12px 14px;background:rgba(230,0,0,.06);
+                  margin:8px 10px;border-radius:8px;border:1px solid rgba(230,0,0,.15);}
+        .sb-stats .st{display:flex;justify-content:space-between;align-items:center;
+                      font-size:12px;margin-bottom:4px;color:#bbb;}
+        .sb-stats .st:last-child{margin-bottom:0;}
+        .sb-stats .st strong{color:var(--accent);font-size:14px;}
+
+        /* mobile sidebar toggle */
+        .sb-toggle{display:none;background:var(--accent);border:none;color:#fff;
+                   width:36px;height:36px;border-radius:8px;font-size:16px;cursor:pointer;
+                   align-items:center;justify-content:center;flex-shrink:0;}
+
+        /* ═══ MAIN CONTENT ═══ */
+        .main{flex:1;min-width:0;padding:0 16px 40px;}
+
+        /* TOOLBAR */
+        .toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+                 padding:12px 0;border-bottom:1px solid var(--border);margin-bottom:14px;}
+        .cat-title{font-size:16px;font-weight:900;margin-left:auto;color:#fff;
+                   display:flex;align-items:center;gap:6px;}
+        .cat-title .cat-icon{font-size:18px;}
+        .cat-count{font-size:12px;color:#aaa;font-weight:500;margin-right:4px;}
+        .sort-group{display:flex;gap:4px;}
+        .sort-btn{background:var(--card);border:1px solid var(--border);color:var(--muted);
+            padding:5px 11px;border-radius:6px;font-family:'Cairo',sans-serif;
+            font-size:11px;cursor:pointer;transition:all .15s;}
+        .sort-btn:hover{border-color:var(--accent);color:var(--text);}
+        .sort-btn.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+        .perpage-sel{background:var(--card);border:1px solid var(--border);
+            color:var(--text);padding:5px 8px;border-radius:6px;
+            font-family:'Cairo',sans-serif;font-size:11px;outline:none;}
+        .view-toggle{display:flex;gap:3px;}
+        .vt-btn{width:28px;height:27px;background:var(--card);border:1px solid var(--border);
+            border-radius:6px;cursor:pointer;display:flex;align-items:center;
+            justify-content:center;transition:all .15s;}
+        .vt-btn svg{fill:var(--muted);width:13px;height:13px;}
+        .vt-btn.active,.vt-btn:hover{background:var(--accent);border-color:var(--accent);}
+        .vt-btn.active svg,.vt-btn:hover svg{fill:#fff;}
+        .refresh-btn{background:none;border:1px solid var(--border);color:var(--muted);
+            padding:5px 11px;border-radius:6px;font-family:'Cairo',sans-serif;
+            font-size:11px;cursor:pointer;transition:all .15s;}
+        .refresh-btn:hover{border-color:var(--green);color:var(--green);}
+
+        /* ═══ PROGRESS ═══ */
+        .prog-wrap{margin-bottom:14px;}
+        .prog-bar{height:3px;background:var(--border);border-radius:3px;overflow:hidden;}
+        .prog-fill{height:100%;background:var(--accent);border-radius:3px;transition:width .4s;}
+        .prog-lbl{font-size:11px;color:var(--muted);margin-top:5px;text-align:center;}
+
+        /* ═══ VIDEO GRID ═══ */
+        .vgrid{display:grid;gap:13px;}
+        .vgrid.g3{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));}
+        .vgrid.g4{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));}
+        .vgrid.lst{grid-template-columns:1fr;}
+
+        .vcard{background:var(--card);border:1px solid var(--border);
+               border-radius:var(--r);overflow:hidden;cursor:pointer;
+               transition:transform .18s,border-color .18s,box-shadow .18s;
+               animation:fadeUp .3s ease both;}
+        .vcard:hover{transform:translateY(-3px);
+            border-color:rgba(230,0,0,.45);
+            box-shadow:0 6px 22px rgba(230,0,0,.1);}
+        @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+        /* grid card */
+        .vcard.gc .thumb{position:relative;aspect-ratio:16/9;background:#111;overflow:hidden;}
+        .vcard.gc .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .3s;}
+        .vcard.gc:hover .thumb img{transform:scale(1.04);}
+        .play-ov{position:absolute;inset:0;display:flex;align-items:center;
+                 justify-content:center;background:rgba(0,0,0,.38);opacity:0;transition:opacity .2s;}
+        .vcard:hover .play-ov{opacity:1;}
+        .play-circle{width:44px;height:44px;background:rgba(230,0,0,.9);border-radius:50%;
+                     display:flex;align-items:center;justify-content:center;}
+        .play-circle svg{fill:#fff;width:17px;height:17px;margin-right:-2px;}
+        .dur-badge{position:absolute;bottom:6px;left:6px;background:rgba(0,0,0,.85);
+                   color:#fff;font-size:10px;padding:2px 6px;border-radius:4px;font-weight:700;}
+        .new-badge{position:absolute;top:6px;right:6px;background:var(--accent);
+                   color:#fff;font-size:9px;padding:2px 7px;border-radius:50px;font-weight:800;}
+        .fav-btn{position:absolute;top:6px;left:6px;width:27px;height:27px;
+                 background:rgba(0,0,0,.7);border:none;border-radius:50%;cursor:pointer;
+                 display:flex;align-items:center;justify-content:center;font-size:12px;
+                 transition:background .2s;z-index:2;}
+        .fav-btn:hover,.fav-btn.on{background:rgba(230,0,0,.8);}
+        .hide-btn{position:absolute;top:6px;left:38px;width:27px;height:27px;
+                  background:rgba(0,0,0,.7);border:none;border-radius:50%;cursor:pointer;
+                  display:flex;align-items:center;justify-content:center;font-size:12px;
+                  transition:background .2s;z-index:2;}
+        .hide-btn:hover{background:rgba(80,80,80,.9);}
+        .vcard.hidden-card{opacity:.35;filter:grayscale(.8);border-style:dashed;}
+        .cbody{padding:10px 12px 12px;}
+        .ctitle{font-size:14px;font-weight:700;line-height:1.5;margin-bottom:5px;color:#f5f5f5;
+                display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+        .cmeta{display:flex;align-items:center;gap:8px;font-size:11.5px;color:#aaa;flex-wrap:wrap;}
+        .cactions{display:flex;gap:5px;margin-top:8px;padding-top:8px;border-top:1px solid var(--border);}
+        .cact{flex:1;background:rgba(255,255,255,.08);border:1px solid var(--border);
+              color:#e0e0e0;padding:6px;border-radius:6px;font-family:'Cairo',sans-serif;
+              font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;display:flex;
+              align-items:center;justify-content:center;gap:2px;text-decoration:none;}
+        .cact:hover{background:var(--accent);border-color:var(--accent);color:#fff;}
+        .cact.red{background:var(--accent);border-color:var(--accent);color:#fff;}
+        .cact.red:hover{background:#b00;}
+
+        /* list card */
+        .vcard.lc{display:flex;gap:12px;padding:10px;}
+        .vcard.lc .thumb{position:relative;width:186px;min-width:186px;
+                         aspect-ratio:16/9;background:#111;border-radius:7px;overflow:hidden;}
+        .vcard.lc .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .3s;}
+        .vcard.lc:hover .thumb img{transform:scale(1.04);}
+        .linfo{flex:1;display:flex;flex-direction:column;gap:3px;padding:2px 0;}
+        .linfo .ctitle{font-size:15px;-webkit-line-clamp:3;color:#f5f5f5;}
+        .linfo .cactions{margin-top:auto;padding-top:7px;border-top:1px solid var(--border);}
+
+        /* ═══ TABS (Playlists) ═══ */
+        .tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:14px;}
+        .tab{background:none;border:none;color:var(--muted);font-family:'Cairo',sans-serif;
+             font-size:13px;font-weight:600;padding:10px 18px;cursor:pointer;
+             border-bottom:2px solid transparent;transition:all .2s;}
+        .tab:hover{color:var(--text);}
+        .tab.active{color:var(--accent);border-bottom-color:var(--accent);}
+
+        /* ═══ PANEL ═══ */
+        .panel{display:none;}
+        .panel.active{display:block;}
+
+        /* ═══ PLAYLISTS ═══ */
+        .pl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;}
+        .plcard{background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+                overflow:hidden;transition:transform .18s,border-color .18s;animation:fadeUp .3s ease both;}
+        .plcard:hover{transform:translateY(-3px);border-color:rgba(230,0,0,.4);}
+        .pl-thumb{position:relative;aspect-ratio:16/9;background:#111;overflow:hidden;}
+        .pl-thumb img{width:100%;height:100%;object-fit:cover;}
+        .pl-cnt{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.78);
+                padding:4px 10px;font-size:11px;color:#fff;display:flex;align-items:center;gap:5px;}
+        .pl-body{padding:10px 13px 12px;}
+        .pl-title{font-size:14px;font-weight:700;margin-bottom:8px;line-height:1.35;color:#f0f0f0;
+                  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+        .pl-open a{display:block;background:var(--accent);color:#fff;text-align:center;
+                   padding:7px;border-radius:7px;font-size:12px;font-weight:600;transition:background .2s;}
+        .pl-open a:hover{background:#b00;}
+
+        /* ═══ LOADING / ERROR ═══ */
+        .loading{text-align:center;padding:60px 20px;grid-column:1/-1;}
+        .spinner{width:38px;height:38px;border:3px solid var(--border);border-top-color:var(--accent);
+                 border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 12px;}
+        @keyframes spin{to{transform:rotate(360deg)}}
+        .loading p{color:var(--muted);font-size:13px;}
+        .err-box{background:var(--card);border:1px solid #ff4444;border-radius:var(--r);
+                 padding:28px;text-align:center;max-width:420px;margin:40px auto;grid-column:1/-1;}
+        .err-box h3{color:#ff5555;margin-bottom:8px;}
+        .err-box p{color:var(--muted);font-size:12px;line-height:1.6;}
+        .retry{display:inline-block;margin-top:12px;background:var(--accent);color:#fff;
+               border:none;padding:8px 20px;border-radius:50px;font-family:'Cairo',sans-serif;font-size:12px;cursor:pointer;}
+
+        /* ═══ PAGINATION ═══ */
+        .pagination{display:flex;justify-content:center;gap:4px;padding:22px 0 0;flex-wrap:wrap;}
+        .pg{background:var(--card);border:1px solid var(--border);color:var(--text);
+            padding:5px 12px;border-radius:6px;cursor:pointer;font-family:'Cairo',sans-serif;
+            font-size:11px;transition:all .15s;}
+        .pg:hover{border-color:var(--accent);color:var(--accent);}
+        .pg.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+
+        /* ═══ MODAL ═══ */
+        .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);
+                 z-index:1000;align-items:center;justify-content:center;padding:12px;
+                 backdrop-filter:blur(10px);}
+        .overlay.open{display:flex;}
+        .modal{background:var(--surf);border:1px solid var(--border);border-radius:14px;
+               width:100%;max-width:920px;overflow:hidden;animation:mIn .22s ease;}
+        @keyframes mIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+        .mhdr{display:flex;align-items:flex-start;gap:10px;padding:13px 17px;border-bottom:1px solid var(--border);}
+        .mtitle{flex:1;font-size:15px;font-weight:800;line-height:1.35;color:#fff;}
+        .mclose{width:30px;height:30px;background:var(--card);border:1px solid var(--border);
+                border-radius:50%;color:var(--text);font-size:17px;cursor:pointer;
+                display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s;}
+        .mclose:hover{background:var(--accent);border-color:var(--accent);}
+        .mvideo{aspect-ratio:16/9;background:#000;}
+        .mvideo iframe,.mvideo #ytCont{width:100%;height:100%;border:none;display:block;}
+        .mftr{padding:11px 17px;display:flex;align-items:center;justify-content:space-between;
+              gap:10px;flex-wrap:wrap;border-top:1px solid var(--border);}
+        .mftr-meta{display:flex;gap:14px;font-size:13px;color:#bbb;flex-wrap:wrap;}
+        .macts{display:flex;gap:7px;}
+        .mact{padding:6px 14px;border-radius:50px;font-family:'Cairo',sans-serif;
+              font-size:11px;font-weight:700;cursor:pointer;border:none;transition:background .2s;color:#fff;}
+        .mact.red{background:var(--accent);} .mact.red:hover{background:#b00;}
+        .mact.grey{background:var(--card);border:1px solid var(--border);color:var(--text);}
+        .mact.grey:hover{background:var(--border);}
+        .mact.fav{background:var(--surf);border:1px solid var(--border);color:var(--text);}
+        .mact.fav.on{background:#e67e00;border-color:#e67e00;color:#fff;}
+
+        /* ═══ NOTICE BANNER ═══ */
+        .notice{display:none;background:linear-gradient(90deg,#1e0000,#200000);
+                border-bottom:1px solid rgba(230,0,0,.2);padding:8px 16px;}
+        .notice-inner{display:flex;align-items:center;justify-content:space-between;
+                      gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted);}
+        .notice button{background:var(--accent);border:none;color:#fff;padding:4px 13px;
+                       border-radius:50px;font-family:'Cairo',sans-serif;font-size:11px;cursor:pointer;}
+
+        /* ═══ SETUP OVERLAY ═══ */
+        .setup-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);
+                  z-index:2000;align-items:center;justify-content:center;padding:16px;
+                  backdrop-filter:blur(8px);}
+        .setup-ov.open{display:flex;}
+        .setup-box{background:var(--surf);border:1px solid var(--border);border-radius:14px;
+                   width:100%;max-width:580px;overflow:hidden;}
+        .setup-hdr{background:linear-gradient(135deg,#1a0000,var(--surf));
+                   padding:18px 22px;display:flex;align-items:center;gap:12px;}
+        .setup-hdr h2{font-size:16px;font-weight:800;}
+        .setup-body{padding:22px;}
+        .step{display:flex;gap:12px;align-items:flex-start;margin-bottom:13px;}
+        .step-num{width:23px;height:23px;background:var(--accent);border-radius:50%;
+                  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;flex-shrink:0;}
+        .step-text{font-size:12px;line-height:1.7;padding-top:2px;}
+        .step-text a{color:var(--accent);}
+        .key-row{display:flex;gap:8px;margin-top:4px;}
+        .key-input{flex:1;background:var(--card);border:1.5px solid var(--border);border-radius:8px;
+                   padding:9px 13px;color:var(--text);font-family:'Cairo',sans-serif;font-size:13px;outline:none;}
+        .key-input:focus{border-color:var(--accent);}
+        .key-btn{background:var(--accent);border:none;color:#fff;padding:9px 16px;
+                 border-radius:8px;font-family:'Cairo',sans-serif;font-size:12px;cursor:pointer;font-weight:700;}
+        .setup-skip{display:block;text-align:center;margin-top:13px;padding-top:13px;
+                    border-top:1px solid var(--border);font-size:11px;color:var(--muted);cursor:pointer;}
+        .setup-skip:hover{color:var(--text);}
+
+        /* ═══ 3-DOT MENU ═══ */
+        .dots-btn{position:absolute;top:6px;right:6px;width:27px;height:27px;
+                  background:rgba(0,0,0,.75);border:none;border-radius:50%;cursor:pointer;
+                  display:flex;align-items:center;justify-content:center;
+                  color:#fff;font-size:15px;font-weight:900;z-index:3;
+                  line-height:1;letter-spacing:-.5px;transition:background .2s;}
+        .dots-btn:hover{background:rgba(60,60,60,.95);}
+
+        /* category picker popup */
+        #catPicker{display:none;position:fixed;z-index:2000;background:#1e1e1e;
+                   border:1px solid #3a3a3a;border-radius:10px;
+                   min-width:200px;max-width:240px;
+                   box-shadow:0 8px 32px rgba(0,0,0,.7);overflow:hidden;
+                   animation:fadeUp .15s ease;}
+        #catPicker.open{display:block;}
+        .cp-hdr{padding:10px 14px 8px;border-bottom:1px solid #2e2e2e;
+                font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.3px;}
+        .cp-item{display:flex;align-items:center;gap:9px;padding:9px 14px;
+                 cursor:pointer;font-size:13px;color:#ddd;transition:background .12s;}
+        .cp-item:hover{background:rgba(230,0,0,.15);}
+        .cp-item .ci{font-size:14px;width:18px;text-align:center;flex-shrink:0;}
+        .cp-item.active-cat{color:var(--accent);font-weight:700;}
+        .cp-divider{height:1px;background:#2e2e2e;margin:2px 0;}
+        .cp-new{display:flex;align-items:center;gap:9px;padding:9px 14px;
+                cursor:pointer;font-size:12px;color:#aaa;transition:background .12s;
+                border-top:1px solid #2e2e2e;}
+        .cp-new:hover{background:rgba(255,255,255,.06);color:#fff;}
+        .cp-input-row{padding:8px 10px;border-top:1px solid #2e2e2e;display:flex;gap:6px;}
+        .cp-input{flex:1;background:#111;border:1px solid #3a3a3a;border-radius:6px;
+                  padding:6px 8px;color:#fff;font-family:'Cairo',sans-serif;font-size:12px;outline:none;}
+        .cp-input:focus{border-color:var(--accent);}
+        .cp-add-btn{background:var(--accent);border:none;color:#fff;padding:6px 10px;
+                    border-radius:6px;font-family:'Cairo',sans-serif;font-size:12px;cursor:pointer;}
+        .cp-remove{display:flex;align-items:center;gap:9px;padding:7px 14px;
+                   cursor:pointer;font-size:12px;color:#888;transition:background .12s;border-top:1px solid #2e2e2e;}
+        .cp-remove:hover{background:rgba(255,50,50,.1);color:#ff6666;}
+
+        /* ═══ BACK TO TOP ═══ */
+        #btt{position:fixed;bottom:18px;left:18px;width:38px;height:38px;background:var(--accent);
+             border:none;border-radius:50%;color:#fff;font-size:16px;cursor:pointer;display:none;
+             align-items:center;justify-content:center;z-index:200;
+             box-shadow:0 4px 12px rgba(230,0,0,.4);transition:background .2s;}
+        #btt:hover{background:#b00;}
+        #btt.show{display:flex;}
+
+        footer{border-top:1px solid var(--border);padding:20px;text-align:center;
+               color:var(--muted);font-size:11px;}
+        footer a{color:var(--accent);}
+
+        /* ═══ RESPONSIVE ═══ */
+        @media(max-width:900px){
+            :root{--sidebar:200px;}
+        }
+        @media(max-width:680px){
+            .sidebar{display:none;position:fixed;top:58px;left:0;height:calc(100vh - 58px);
+                     z-index:150;transform:translateX(-100%);transition:transform .3s;}
+            .sidebar.open{display:block;transform:translateX(0);}
+            .sb-toggle{display:flex;}
+            .vcard.lc{flex-direction:column;}
+            .vcard.lc .thumb{width:100%;min-width:0;}
+        }
+        @media(max-width:480px){
+            .vgrid.g3,.vgrid.g4{grid-template-columns:repeat(2,1fr);}
+            .main{padding:0 10px 30px;}
+        }
+        @media(max-width:360px){
+            .vgrid.g3,.vgrid.g4{grid-template-columns:1fr;}
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="hdr">
+        <button class="sb-toggle" id="sbToggle" onclick="toggleSidebar()" title="القائمة">☰</button>
+        <a class="logo" href="https://www.youtube.com/channel/UCv1twS8AEom1ZBnHh4TC3SQ" target="_blank">
+            <div class="logo-icon">
+                <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+            </div>
+            <div>
+                <div class="logo-name">Moroccan <span>Futsal</span></div>
+                <div class="logo-sub">أرشيف الفيديوهات الشامل</div>
+            </div>
+        </a>
+        <div class="search-bar">
+            <span class="s-ico">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+                </svg>
+            </span>
+            <input type="text" id="searchInput" placeholder="ابحث في الفيديوهات..." oninput="handleSearch()" autocomplete="off">
+            <span class="search-res" id="searchRes"></span>
+        </div>
+        <div class="hdr-end">
+            <button class="hdr-btn" onclick="openFavTab()">⭐ <span id="favCount">0</span></button>
+            <a class="hdr-btn accent" href="https://www.youtube.com/channel/UCv1twS8AEom1ZBnHh4TC3SQ" target="_blank">القناة ↗</a>
+        </div>
+    </div>
+</header>
+
+<!-- NOTICE -->
+<div class="notice" id="noticeBanner">
+    <div class="notice-inner">
+        <span>⚠️ يُعرض آخر 15 فيديو فقط — أدخل مفتاح YouTube API لجلب جميع الفيديوهات</span>
+        <button onclick="document.getElementById('setupOv').classList.add('open')">🔑 إعداد</button>
+    </div>
+</div>
+
+<!-- PAGE BODY -->
+<div class="page-body">
+
+    <!-- ════ SIDEBAR (LEFT) ════ -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sb-logo">
+            <span>الأقسام</span>
+            <strong>تصفح حسب التصنيف</strong>
+        </div>
+
+        <!-- Stats -->
+        <div class="sb-stats" id="sbStats">
+            <div class="st"><span>📹 إجمالي الفيديوهات</span><strong id="stTotal">—</strong></div>
+            <div class="st"><span>⭐ المفضلة</span><strong id="stFavs">0</strong></div>
+            <div class="st"><span>🙈 المخفية</span><strong id="stHidden">0</strong></div>
+            <div class="st"><span>📋 القوائم</span><strong id="stPls">—</strong></div>
+        </div>
+
+        <div class="sb-section">
+            <div class="sb-label">عام</div>
+            <div class="sb-item active" data-cat="all" onclick="selectCat(this)">
+                <span class="icon">🎬</span> الكل
+                <span class="cnt" id="cnt-all">—</span>
+            </div>
+            <div class="sb-item" data-cat="favs" onclick="selectCat(this)">
+                <span class="icon">⭐</span> المفضلة
+                <span class="cnt" id="cnt-favs">0</span>
+            </div>
+            <div class="sb-item" data-cat="hidden" onclick="selectCat(this)">
+                <span class="icon">🙈</span> المخفية
+                <span class="cnt" id="cnt-hidden">0</span>
+            </div>
+            <div class="sb-item" data-cat="playlists" onclick="selectCat(this)">
+                <span class="icon">📋</span> قوائم التشغيل
+                <span class="cnt" id="cnt-pls">—</span>
+            </div>
+        </div>
+
+        <div class="sb-divider"></div>
+
+        <div class="sb-section">
+            <div class="sb-label">نوع المحتوى</div>
+            <div class="sb-item" data-cat="مباريات" onclick="selectCat(this)">
+                <span class="icon">⚽</span> مباريات
+                <span class="cnt" id="cnt-مباريات">—</span>
+            </div>
+            <div class="sb-item" data-cat="تصريحات" onclick="selectCat(this)">
+                <span class="icon">🎤</span> تصريحات
+                <span class="cnt" id="cnt-تصريحات">—</span>
+            </div>
+            <div class="sb-item" data-cat="برامج" onclick="selectCat(this)">
+                <span class="icon">📡</span> برامج
+                <span class="cnt" id="cnt-برامج">—</span>
+            </div>
+            <div class="sb-item" data-cat="أهداف" onclick="selectCat(this)">
+                <span class="icon">🎯</span> أهداف
+                <span class="cnt" id="cnt-أهداف">—</span>
+            </div>
+            <div class="sb-item" data-cat="حالات تحكيمية" onclick="selectCat(this)">
+                <span class="icon">🟨</span> حالات تحكيمية
+                <span class="cnt" id="cnt-حالات تحكيمية">—</span>
+            </div>
+            <div class="sb-item" data-cat="كرة الشاطئية" onclick="selectCat(this)">
+                <span class="icon">🏖️</span> كرة الشاطئية
+                <span class="cnt" id="cnt-كرة الشاطئية">—</span>
+            </div>
+        </div>
+
+        <div class="sb-divider"></div>
+
+        <div class="sb-section">
+            <div class="sb-label">البطولات</div>
+            <div class="sb-item" data-cat="القسم الوطني الأول" onclick="selectCat(this)">
+                <span class="icon">🥇</span> القسم الوطني الأول
+                <span class="cnt" id="cnt-القسم الوطني الأول">—</span>
+            </div>
+            <div class="sb-item" data-cat="القسم الوطني الثاني" onclick="selectCat(this)">
+                <span class="icon">🥈</span> القسم الوطني الثاني
+                <span class="cnt" id="cnt-القسم الوطني الثاني">—</span>
+            </div>
+            <div class="sb-item" data-cat="القسم الممتاز" onclick="selectCat(this)">
+                <span class="icon">🏆</span> القسم الممتاز
+                <span class="cnt" id="cnt-القسم الممتاز">—</span>
+            </div>
+            <div class="sb-item" data-cat="مباريات السد" onclick="selectCat(this)">
+                <span class="icon">🏟️</span> مباريات السد
+                <span class="cnt" id="cnt-مباريات السد">—</span>
+            </div>
+            <div class="sb-item" data-cat="المنتخب المغربي" onclick="selectCat(this)">
+                <span class="icon">🇲🇦</span> المنتخب المغربي
+                <span class="cnt" id="cnt-المنتخب المغربي">—</span>
+            </div>
+        </div>
+
+        <div class="sb-divider"></div>
+
+        <div class="sb-section">
+            <div class="sb-label">المواسم</div>
+            <div class="sb-item" data-cat="2025-2026" onclick="selectCat(this)">
+                <span class="icon">📅</span> الموسم 2025-2026
+                <span class="cnt" id="cnt-2025-2026">—</span>
+            </div>
+            <div class="sb-item" data-cat="2024-2025" onclick="selectCat(this)">
+                <span class="icon">📅</span> 2024-2025
+                <span class="cnt" id="cnt-2024-2025">—</span>
+            </div>
+            <div class="sb-item" data-cat="2023-2024" onclick="selectCat(this)">
+                <span class="icon">📅</span> 2023-2024
+                <span class="cnt" id="cnt-2023-2024">—</span>
+            </div>
+            <div class="sb-item" data-cat="مواسم أخرى" onclick="selectCat(this)">
+                <span class="icon">📦</span> مواسم أخرى
+                <span class="cnt" id="cnt-مواسم أخرى">—</span>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- ════ MAIN CONTENT ════ -->
+    <div class="main">
+
+        <!-- TOOLBAR -->
+        <div class="toolbar" id="mainToolbar">
+            <div class="cat-title">
+                <span class="cat-icon" id="catIcon">🎬</span>
+                <span id="catLabel">الكل</span>
+                <span class="cat-count" id="catCountLabel"></span>
+            </div>
+            <div class="sort-group">
+                <button class="sort-btn active" onclick="setSort('newest',this)">الأحدث</button>
+                <button class="sort-btn" onclick="setSort('oldest',this)">الأقدم</button>
+                <button class="sort-btn" onclick="setSort('longest',this)">الأطول</button>
+                <button class="sort-btn" onclick="setSort('shortest',this)">الأقصر</button>
+            </div>
+            <select class="perpage-sel" id="perSel" onchange="currentPage=1;renderVideos()">
+                <option value="24">24</option>
+                <option value="48">48</option>
+                <option value="96">96</option>
+                <option value="9999">الكل</option>
+            </select>
+            <div class="view-toggle">
+                <button class="vt-btn active" id="vtG" onclick="setView('grid')">
+                    <svg viewBox="0 0 24 24"><path d="M3 3h7v7H3V3zm11 0h7v7h-7V3zM3 14h7v7H3v-7zm11 0h7v7h-7v-7z"/></svg>
+                </button>
+                <button class="vt-btn" id="vtL" onclick="setView('list')">
+                    <svg viewBox="0 0 24 24"><path d="M3 5h2v2H3V5zm0 6h2v2H3v-2zm0 6h2v2H3v-2zM7 5h14v2H7V5zm0 6h14v2H7v-2zm0 6h14v2H7v-2z"/></svg>
+                </button>
+            </div>
+            <button class="refresh-btn" onclick="refreshData()">🔄</button>
+        </div>
+
+        <!-- PROGRESS -->
+        <div id="progWrap" style="display:none" class="prog-wrap">
+            <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:5%"></div></div>
+            <div class="prog-lbl" id="progLbl">جاري التحميل...</div>
+        </div>
+
+        <!-- VIDEOS PANEL -->
+        <div class="panel active" id="panelVideos">
+            <div class="vgrid g3" id="vGrid">
+                <div class="loading"><div class="spinner"></div><p>جاري تحميل الفيديوهات...</p></div>
+            </div>
+            <div class="pagination" id="pagination"></div>
+        </div>
+
+        <!-- FAVORITES PANEL -->
+        <div class="panel" id="panelFavs">
+            <div class="vgrid g3" id="favGrid">
+                <div style="grid-column:1/-1;text-align:center;padding:50px;color:var(--muted)">
+                    <div style="font-size:36px;margin-bottom:10px">⭐</div>
+                    <p>لا توجد فيديوهات في المفضلة بعد</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- HIDDEN PANEL -->
+        <div class="panel" id="panelHidden">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--border);margin-bottom:14px;">
+                <h3 style="font-size:15px;">🙈 الفيديوهات المخفية</h3>
+                <button onclick="clearAllHidden()" style="background:none;border:1px solid var(--border);color:var(--muted);padding:5px 12px;border-radius:6px;font-family:'Cairo',sans-serif;font-size:11px;cursor:pointer;">🗑 إزالة الكل</button>
+            </div>
+            <div class="vgrid g3" id="hiddenGrid">
+                <div style="grid-column:1/-1;text-align:center;padding:50px;color:var(--muted)">
+                    <div style="font-size:36px;margin-bottom:10px">🙈</div>
+                    <p>لا توجد فيديوهات مخفية</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- PLAYLISTS PANEL -->
+        <div class="panel" id="panelPlaylists">
+            <div class="pl-grid" id="plGrid">
+                <div style="background:var(--card);border:1px dashed var(--border);
+                     border-radius:var(--r);padding:40px;text-align:center;grid-column:1/-1;">
+                    <div style="font-size:36px;margin-bottom:10px">📋</div>
+                    <p style="color:var(--muted);font-size:12px">جاري تحميل قوائم التشغيل...</p>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- .main -->
+</div><!-- .page-body -->
+
+<!-- MODAL -->
+<div class="overlay" id="overlay" onclick="closeMOnBg(event)">
+    <div class="modal">
+        <div class="mhdr">
+            <div class="mtitle" id="mTitle">—</div>
+            <button class="mclose" onclick="closeModal()">×</button>
+        </div>
+        <div class="mvideo"><div id="ytCont" style="width:100%;height:100%;"></div></div>
+        <div class="mftr">
+            <div class="mftr-meta">
+                <span id="mDuration">⏱ —</span>
+                <span id="mViews">👁 —</span>
+                <span id="mDate">📅 —</span>
+            </div>
+            <div class="macts">
+                <button class="mact fav" id="mFavBtn" onclick="toggleModalFav()">⭐ مفضلة</button>
+                <a class="mact grey" id="mYTLink" href="#" target="_blank">↗ يوتوب</a>
+                <button class="mact red" onclick="shareVideo()">مشاركة</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SETUP OVERLAY -->
+<div class="setup-ov" id="setupOv">
+    <div class="setup-box">
+        <div class="setup-hdr">
+            <div class="logo-icon" style="flex-shrink:0">
+                <svg viewBox="0 0 24 24" width="19" height="19"><path fill="#fff" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+            </div>
+            <div><h2>جلب جميع الفيديوهات</h2><div style="font-size:10px;color:var(--muted)">أدخل مفتاح YouTube API</div></div>
+        </div>
+        <div class="setup-body">
+            <div class="step"><div class="step-num">1</div>
+                <div class="step-text">افتح <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank">هذا الرابط</a> → فعّل YouTube Data API v3</div>
+            </div>
+            <div class="step"><div class="step-num">2</div>
+                <div class="step-text"><a href="https://console.cloud.google.com/apis/credentials" target="_blank">Credentials</a> → Create Credentials → API Key → انسخ المفتاح</div>
+            </div>
+            <div class="step"><div class="step-num">3</div>
+                <div class="step-text">
+                    الصق المفتاح:
+                    <div class="key-row">
+                        <input class="key-input" type="text" id="setupKey" placeholder="AIzaSy...">
+                        <button class="key-btn" onclick="saveKey()">✅ تأكيد</button>
+                    </div>
+                    <div id="keyStatus" style="font-size:11px;margin-top:4px;"></div>
+                </div>
+            </div>
+            <span class="setup-skip" onclick="skipSetup()">تصفح بدون مفتاح (آخر 15 فيديو فقط) →</span>
+        </div>
+    </div>
+</div>
+
+<!-- CATEGORY PICKER POPUP -->
+<div id="catPicker">
+    <div class="cp-hdr">📂 اختر القسم</div>
+    <div id="cpList"></div>
+    <div class="cp-new" id="cpNewBtn" onclick="showNewCatInput()">
+        <span class="ci">➕</span> إضافة قسم جديد
+    </div>
+    <div class="cp-input-row" id="cpNewRow" style="display:none">
+        <input class="cp-input" id="cpNewInput" placeholder="اسم القسم الجديد..." oninput="updateNewCatBtn()">
+        <button class="cp-add-btn" id="cpAddBtn" onclick="addNewCategory()">✓</button>
+    </div>
+    <div class="cp-remove" id="cpRemoveBtn" onclick="removeCatFromVideo()">
+        <span class="ci">🗑</span> إزالة التصنيف
+    </div>
+</div>
+
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<footer>
+    <a href="https://www.youtube.com/channel/UCv1twS8AEom1ZBnHh4TC3SQ" target="_blank">Moroccan Futsal</a>
+    – <span id="footerTxt"></span>
+</footer>
+
+<script>
+/* ══════════════════════════════════════════
+   CONFIG
+══════════════════════════════════════════ */
+const CHANNEL_ID  = 'UCv1twS8AEom1ZBnHh4TC3SQ';
+const UPLOADS_PL  = 'UU' + CHANNEL_ID.slice(2);
+const RSS_URL     = 'https://www.youtube.com/feeds/videos.xml?channel_id=' + CHANNEL_ID;
+const RSS2JSON    = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(RSS_URL) + '&count=50';
+const IS_LOCAL    = location.hostname==='localhost'||location.hostname==='127.0.0.1';
+
+/* sidebar categories with keyword matchers */
+const CAT_RULES = [
+    { key:'مباريات',           kw:['مباراة','مباراه','vs','ضد','نهائي','ربع نهائي','نصف نهائي','لقاء','مواجهة','دور'] },
+    { key:'تصريحات',           kw:['تصريح','تصريحات','مؤتمر','مقابلة','حوار','لقاء صحفي','يتحدث'] },
+    { key:'برامج',             kw:['برنامج','برامج','حصة','ملف','تقرير','بث مباشر'] },
+    { key:'أهداف',             kw:['هدف','أهداف','اهداف','goal','goals','تسجيل','سكور'] },
+    { key:'حالات تحكيمية',    kw:['تحكيم','حكم','حالة','حالات','كرت','بطاقة','ركلة جزاء','ركلة عقوبة','penalty'] },
+    { key:'كرة الشاطئية',     kw:['شاطئ','شاطئية','beach','بيتش'] },
+    { key:'القسم الوطني الأول', kw:['الوطني الأول','الدوري الأول','national 1','d1'] },
+    { key:'القسم الوطني الثاني',kw:['الوطني الثاني','الدوري الثاني','national 2','d2'] },
+    { key:'القسم الممتاز',     kw:['الممتاز','elite','pro','division pro','الدوري الممتاز'] },
+    { key:'مباريات السد',      kw:['السد','سد','al-sadd','alsadd'] },
+    { key:'المنتخب المغربي',   kw:['منتخب','المغرب','المنتخب','morocco','national','الأسود'] },
+    { key:'2025-2026',         kw:['2025-2026','2026','موسم 2026','saison 2026'] },
+    { key:'2024-2025',         kw:['2024-2025','2025','موسم 2025','saison 2025'] },
+    { key:'2023-2024',         kw:['2023-2024','2024','موسم 2024','saison 2024'] },
+    // مواسم أخرى = everything else with a year before 2024
+];
+
+let allVideos     = [], filteredVideos = [], allPlaylists = [];
+let favorites     = JSON.parse(localStorage.getItem('mf_favs')||'[]');
+let hiddenVideos  = JSON.parse(localStorage.getItem('mf_hidden')||'[]');
+let sortOrder     = 'newest', currentPage = 1, viewMode = 'grid';
+let activePanel   = 'videos'; // videos | favs | hidden | playlists
+let activeCat     = 'all';
+let searchQuery   = '';
+let currentVid    = '';
+let ytPlayer      = null, ytReady = false, pendingVid = null;
+let apiKey        = localStorage.getItem('yt_api_key')||'';
+
+/* ══════════════════════════════════════════
+   INIT
+══════════════════════════════════════════ */
+window.addEventListener('load', async () => {
+    loadYTApi();
+    restoreUserCats(); // load custom user-created categories in sidebar
+    if (IS_LOCAL) {
+        document.getElementById('setupOv').style.display='none';
+        document.getElementById('noticeBanner').style.display='none';
+        // load favorites and hidden from DB (server)
+        await syncFromDB();
+        fetchFromServer();
+    } else if (apiKey) {
+        document.getElementById('setupOv').style.display='none';
+        updateFavUI();
+        updateHiddenUI();
+        loadAllWithKey(apiKey);
+    } else {
+        updateFavUI();
+        updateHiddenUI();
+        document.getElementById('setupOv').classList.add('open');
+        fetchRSS();
+    }
+});
+
+async function syncFromDB() {
+    try {
+        const [rF, rH, rC] = await Promise.all([
+            fetch('/api/favorites'), fetch('/api/hidden'), fetch('/api/customcats')
+        ]);
+        const dF = await rF.json(), dH = await rH.json(), dC = await rC.json();
+        favorites     = dF.favorites  || [];
+        hiddenVideos  = dH.hidden      || [];
+        if (dC.catMap)   customCatMap = dC.catMap;
+        if (dC.userCats) {
+            userCats = dC.userCats;
+            // also persist to localStorage for offline use
+            localStorage.setItem('mf_customcats', JSON.stringify(customCatMap));
+            localStorage.setItem('mf_usercats',   JSON.stringify(userCats));
+        }
+    } catch(e) {
+        // fallback to localStorage
+        favorites    = JSON.parse(localStorage.getItem('mf_favs')   || '[]');
+        hiddenVideos = JSON.parse(localStorage.getItem('mf_hidden')  || '[]');
+        customCatMap = JSON.parse(localStorage.getItem('mf_customcats') || '{}');
+        userCats     = JSON.parse(localStorage.getItem('mf_usercats')   || '[]');
+    }
+    updateFavUI();
+    updateHiddenUI();
+}
+
+/* ══════════════════════════════════════════
+   LOCAL SERVER
+══════════════════════════════════════════ */
+async function fetchFromServer() {
+    showProg(5,'جاري التحميل...');
+    for (let i=0;i<60;i++) {
+        try {
+            const r=await fetch('/api/videos'), d=await r.json();
+            if (d.status==='done'&&d.videos?.length) {
+                allVideos=d.videos;
+                buildCounters();
+                applyAll();
+                renderVideos();
+                hideProg();
+                fetchPlsFromServer();
+                return;
+            }
+            if (d.status==='loading') {
+                showProg(Math.min(5+Math.round((d.count||0)/6),95),`${d.count||0} فيديو...`);
+            }
+            if (d.status==='error') break;
+        } catch(e){}
+        await sleep(2000);
+    }
+    hideProg(); fetchRSS();
+}
+
+async function fetchPlsFromServer() {
+    try {
+        const r=await fetch('/api/playlists'), d=await r.json();
+        if (d.playlists?.length) { allPlaylists=d.playlists; afterPls(); }
+    } catch(e){}
+}
+
+/* ══════════════════════════════════════════
+   RSS FALLBACK
+══════════════════════════════════════════ */
+async function fetchRSS() {
+    setGrid('<div class="loading"><div class="spinner"></div><p>جاري التحميل...</p></div>');
+    try {
+        const r=await fetchTO(RSS2JSON,12000);
+        if (r.ok) {
+            const d=await r.json();
+            if (d.status==='ok'&&d.items?.length) {
+                allVideos=d.items.map((item,i)=>{
+                    const m=(item.link||'').match(/[?&]v=([^&]+)/), vid=m?m[1]:'';
+                    return {videoId:vid,title:item.title||'بدون عنوان',
+                        thumb:item.thumbnail||`https://img.youtube.com/vi/${vid}/hqdefault.jpg`,
+                        published:item.pubDate||'',duration:'',views:'',isNew:i<3};
+                }).filter(v=>v.videoId);
+                afterLoad(false); return;
+            }
+        }
+    } catch(e){}
+    const proxies=[
+        u=>'https://corsproxy.io/?'+encodeURIComponent(u),
+        u=>'https://api.allorigins.win/get?url='+encodeURIComponent(u),
+    ];
+    for (const pf of proxies) {
+        try {
+            const r=await fetchTO(pf(RSS_URL),12000);
+            if (!r.ok) continue;
+            let txt=await r.text();
+            try{const j=JSON.parse(txt);if(j.contents)txt=j.contents;}catch{}
+            if (txt.includes('<entry>')) { parseXML(txt); afterLoad(false); return; }
+        } catch(e){}
+    }
+    setGrid('<div class="err-box"><h3>⚠️ تعذّر التحميل</h3><p>تحقق من الاتصال بالإنترنت</p><button class="retry" onclick="fetchRSS()">إعادة المحاولة</button></div>');
+}
+
+function parseXML(xml) {
+    const doc=new DOMParser().parseFromString(xml,'text/xml');
+    const NSY='http://www.youtube.com/xml/schemas/2015',NSM='http://search.yahoo.com/mrss/';
+    allVideos=Array.from(doc.getElementsByTagName('entry')).map(e=>{
+        let vid=e.getElementsByTagNameNS(NSY,'videoId')[0]?.textContent||'';
+        if(!vid){const raw=e.getElementsByTagName('id')[0]?.textContent||'';const m=raw.match(/yt:video:(.+)/);if(m)vid=m[1];}
+        return {videoId:vid,title:e.getElementsByTagName('title')[0]?.textContent||'بدون عنوان',
+            published:e.getElementsByTagName('published')[0]?.textContent||'',
+            thumb:e.getElementsByTagNameNS(NSM,'thumbnail')[0]?.getAttribute('url')||`https://img.youtube.com/vi/${vid}/hqdefault.jpg`,
+            duration:'',views:''};
+    }).filter(v=>v.videoId);
+}
+
+function afterLoad(local) {
+    buildCounters();
+    applyAll();
+    renderVideos();
+    if (!local&&!apiKey) document.getElementById('noticeBanner').style.display='block';
+}
+
+/* ══════════════════════════════════════════
+   YOUTUBE DATA API
+══════════════════════════════════════════ */
+async function loadAllWithKey(key) {
+    showProg(5,'جاري جلب الفيديوهات...');
+    try {
+        const videos=await fetchAllPL(key,UPLOADS_PL);
+        if (videos.length) {
+            allVideos=videos; afterLoad(false); hideProg();
+            document.getElementById('noticeBanner').style.display='none';
+            fetchPlsWithKey(key);
+        } else { hideProg(); fetchRSS(); }
+    } catch(e) {
+        document.getElementById('keyStatus').innerHTML=`<span style="color:#f55">❌ ${e.message}</span>`;
+        hideProg(); fetchRSS();
+    }
+}
+
+async function fetchAllPL(key,plId) {
+    const all=[]; let token='';
+    do {
+        const url=`https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=50&playlistId=${plId}&key=${key}${token?'&pageToken='+token:''}`;
+        const r=await fetch(url), d=await r.json();
+        if (d.error) throw new Error(d.error.message||d.error.status);
+        const total=d.pageInfo?.totalResults||0;
+        for (const item of (d.items||[])) {
+            const s=item.snippet;
+            if (!s||s.title==='Private video'||s.title==='Deleted video') continue;
+            all.push({videoId:s.resourceId?.videoId||'',title:s.title,
+                published:s.publishedAt||'',
+                thumb:s.thumbnails?.high?.url||`https://img.youtube.com/vi/${s.resourceId?.videoId}/hqdefault.jpg`,
+                duration:'',views:''});
+        }
+        if (total) showProg(Math.min(5+Math.round(all.length/total*90),95),`${all.length}/${total}`);
+        token=d.nextPageToken||'';
+    } while(token);
+    return all.filter(v=>v.videoId);
+}
+
+async function fetchPlsWithKey(key) {
+    try {
+        const lists=[]; let token='';
+        do {
+            const url=`https://www.googleapis.com/youtube/v3/playlists?part=snippet,contentDetails&channelId=${CHANNEL_ID}&maxResults=50&key=${key}${token?'&pageToken='+token:''}`;
+            const r=await fetch(url), d=await r.json();
+            if (d.error) break;
+            for (const item of (d.items||[])) {
+                lists.push({id:item.id,title:item.snippet.title,
+                    thumb:item.snippet.thumbnails?.high?.url||item.snippet.thumbnails?.medium?.url||'',
+                    count:item.contentDetails?.itemCount||0});
+            }
+            token=d.nextPageToken||'';
+        } while(token);
+        allPlaylists=lists; afterPls();
+    } catch(e){}
+}
+
+/* ══════════════════════════════════════════
+   CATEGORY DETECTION
+══════════════════════════════════════════ */
+function detectCat(title) {
+    const t=title.toLowerCase();
+    for (const rule of CAT_RULES) {
+        if (rule.kw.some(k=>t.includes(k.toLowerCase()))) return rule.key;
+    }
+    // check for years before 2024 → مواسم أخرى
+    if (/20(1[0-9]|2[0-3])/.test(t)) return 'مواسم أخرى';
+    return null;
+}
+
+function buildCounters() {
+    // assign cats (auto first, then apply manual overrides)
+    for (const v of allVideos) v.cat=detectCat(v.title);
+    applyCustomCats();
+    const counts={};
+    for (const v of allVideos) { const c=v.cat||'other'; counts[c]=(counts[c]||0)+1; }
+
+    document.getElementById('cnt-all').textContent=allVideos.length;
+    document.getElementById('cnt-favs').textContent=favorites.length;
+    document.getElementById('stTotal').textContent=allVideos.length;
+    updateHiddenUI();
+    document.getElementById('footerTxt').textContent=`${allVideos.length} فيديو في الأرشيف`;
+    document.getElementById('searchInput').placeholder=`ابحث في ${allVideos.length} فيديو...`;
+
+    const catKeys=['مباريات','تصريحات','برامج','أهداف','حالات تحكيمية','كرة الشاطئية',
+        'القسم الوطني الأول','القسم الوطني الثاني','القسم الممتاز',
+        'مباريات السد','المنتخب المغربي','2025-2026','2024-2025','2023-2024','مواسم أخرى'];
+    for (const k of catKeys) {
+        const el=document.getElementById('cnt-'+k);
+        if (el) el.textContent=counts[k]||0;
+    }
+}
+
+function afterPls() {
+    document.getElementById('cnt-pls').textContent=allPlaylists.length;
+    document.getElementById('stPls').textContent=allPlaylists.length;
+    renderPlaylists();
+}
+
+/* ══════════════════════════════════════════
+   FILTER + SORT
+══════════════════════════════════════════ */
+function applyAll() {
+    let src=allVideos;
+    if (activeCat==='favs') { src=allVideos.filter(v=>favorites.includes(v.videoId)); }
+    else if (activeCat!=='all') { src=allVideos.filter(v=>v.cat===activeCat); }
+    // always filter out hidden unless showing the hidden panel
+    if (activePanel!=='hidden') {
+        src=src.filter(v=>!hiddenVideos.includes(v.videoId));
+    }
+    if (searchQuery) {
+        const q=searchQuery.toLowerCase();
+        src=src.filter(v=>v.title.toLowerCase().includes(q));
+    }
+    filteredVideos=[...src];
+    sortArr(filteredVideos);
+    filteredVideos.forEach((v,i)=>v.isNew=(i<5&&sortOrder==='newest'));
+}
+
+function sortArr(arr) {
+    if (sortOrder==='newest') arr.sort((a,b)=>new Date(b.published)-new Date(a.published));
+    else if (sortOrder==='oldest') arr.sort((a,b)=>new Date(a.published)-new Date(b.published));
+    else if (sortOrder==='longest') arr.sort((a,b)=>parseDur(b.duration)-parseDur(a.duration));
+    else if (sortOrder==='shortest') arr.sort((a,b)=>parseDur(a.duration)-parseDur(b.duration));
+}
+
+function parseDur(s) {
+    if (!s) return 0;
+    const p=s.split(':').map(Number);
+    return p.length===3?p[0]*3600+p[1]*60+p[2]:p.length===2?p[0]*60+p[1]:p[0]||0;
+}
+
+function setSort(order,btn) {
+    sortOrder=order;
+    document.querySelectorAll('.sort-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    currentPage=1; applyAll(); renderVideos();
+}
+
+function handleSearch() {
+    searchQuery=document.getElementById('searchInput').value.trim();
+    currentPage=1; applyAll(); renderVideos();
+    const sr=document.getElementById('searchRes');
+    if (searchQuery) { sr.textContent=filteredVideos.length+' نتيجة'; sr.style.display='block'; }
+    else sr.style.display='none';
+}
+
+/* ══════════════════════════════════════════
+   SIDEBAR SELECT
+══════════════════════════════════════════ */
+function selectCat(el) {
+    const cat=el.dataset.cat;
+    if (cat==='playlists') { showPanel('playlists'); return; }
+    if (cat==='hidden')    { showPanel('hidden');    renderHidden(); return; }
+    if (cat==='favs') { showPanel('favs'); activeCat='favs'; applyAll(); return; }
+
+    activeCat=cat;
+    document.querySelectorAll('.sb-item').forEach(s=>s.classList.remove('active'));
+    el.classList.add('active');
+
+    // update toolbar label
+    document.getElementById('catLabel').textContent=el.querySelector('.icon').nextSibling.textContent.trim()||'الكل';
+    document.getElementById('catIcon').textContent=el.querySelector('.icon').textContent;
+
+    if (activePanel!=='videos') showPanel('videos');
+    currentPage=1; applyAll(); renderVideos();
+    updateCatCount();
+
+    // close sidebar on mobile
+    if (window.innerWidth<680) document.getElementById('sidebar').classList.remove('open');
+}
+
+function updateCatCount() {
+    document.getElementById('catCountLabel').textContent=`(${filteredVideos.length})`;
+}
+
+/* ══════════════════════════════════════════
+   RENDER VIDEOS
+══════════════════════════════════════════ */
+function renderVideos() {
+    const per=parseInt(document.getElementById('perSel').value);
+    const total=filteredVideos.length, pages=Math.ceil(total/per);
+    const slice=filteredVideos.slice((currentPage-1)*per,currentPage*per);
+
+    updateCatCount();
+
+    if (!slice.length) {
+        setGrid('<div style="grid-column:1/-1;text-align:center;padding:50px;color:var(--muted)">لا توجد نتائج</div>');
+        document.getElementById('pagination').innerHTML='';
+        return;
+    }
+    const isGrid=viewMode!=='list';
+    document.getElementById('vGrid').className=`vgrid ${isGrid?'g3':'lst'}`;
+    document.getElementById('vGrid').innerHTML=slice.map((v,i)=>buildCard(v,i,isGrid)).join('');
+    buildPagination(pages);
+}
+
+function buildCard(v,i,isGrid) {
+    const fav=favorites.includes(v.videoId);
+    const date=fmtDate(v.published);
+    const te=v.title.replace(/"/g,'&quot;').replace(/`/g,"'");
+    if (isGrid) return `<div class="vcard gc" style="animation-delay:${i*.03}s"
+        onclick="openModal('${v.videoId}',\`${te}\`)">
+        <div class="thumb">
+            <img src="${v.thumb}" alt="" onerror="this.src='https://img.youtube.com/vi/${v.videoId}/hqdefault.jpg'">
+            <div class="play-ov"><div class="play-circle"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+            ${v.duration?`<span class="dur-badge">${v.duration}</span>`:''}
+            ${v.isNew?'<span class="new-badge">جديد</span>':''}
+            <button class="fav-btn ${fav?'on':''}" onclick="event.stopPropagation();toggleFav('${v.videoId}',this)">${fav?'❤️':'🤍'}</button>
+            <button class="hide-btn" onclick="event.stopPropagation();hideVideo('${v.videoId}',this)" title="إخفاء">🙈</button>
+            <button class="dots-btn" onclick="event.stopPropagation();openCatPicker('${v.videoId}',this)" title="تصنيف">⋮</button>
+        </div>
+        <div class="cbody">
+            <div class="ctitle">${v.title}</div>
+            <div class="cmeta">${date?`<span>📅 ${date}</span>`:''}${v.views?`<span>👁 ${v.views}</span>`:''}</div>
+            <div class="cactions">
+                <button class="cact red" onclick="event.stopPropagation();openModal('${v.videoId}',\`${te}\`)">▶ مشاهدة</button>
+                <a class="cact" href="https://www.youtube.com/watch?v=${v.videoId}" target="_blank" onclick="event.stopPropagation()">↗ يوتوب</a>
+            </div>
+        </div>
+    </div>`;
+    return `<div class="vcard lc" style="animation-delay:${i*.02}s"
+        onclick="openModal('${v.videoId}',\`${te}\`)">
+        <div class="thumb">
+            <img src="${v.thumb}" alt="" onerror="this.src='https://img.youtube.com/vi/${v.videoId}/hqdefault.jpg'">
+            <div class="play-ov"><div class="play-circle"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+            ${v.duration?`<span class="dur-badge">${v.duration}</span>`:''}
+            <button class="fav-btn ${fav?'on':''}" onclick="event.stopPropagation();toggleFav('${v.videoId}',this)">${fav?'❤️':'🤍'}</button>
+            <button class="hide-btn" onclick="event.stopPropagation();hideVideo('${v.videoId}',this)" title="إخفاء">🙈</button>
+            <button class="dots-btn" onclick="event.stopPropagation();openCatPicker('${v.videoId}',this)" title="تصنيف">⋮</button>
+        </div>
+        <div class="linfo">
+            <div class="ctitle">${v.title}</div>
+            <div class="cmeta">${date?`<span>📅 ${date}</span>`:''}${v.views?`<span>👁 ${v.views}</span>`:''}${v.duration?`<span>⏱ ${v.duration}</span>`:''}</div>
+            <div class="cactions">
+                <button class="cact red" onclick="event.stopPropagation();openModal('${v.videoId}',\`${te}\`)">▶ مشاهدة</button>
+                <a class="cact" href="https://www.youtube.com/watch?v=${v.videoId}" target="_blank" onclick="event.stopPropagation()">↗ يوتوب</a>
+                <button class="cact" onclick="event.stopPropagation();toggleFav('${v.videoId}',this)">${fav?'❤️ في المفضلة':'🤍 مفضلة'}</button>
+            </div>
+        </div>
+    </div>`;
+}
+
+function buildPagination(pages) {
+    const el=document.getElementById('pagination');
+    if (pages<=1){el.innerHTML='';return;}
+    let h='';
+    if (currentPage>1) h+=`<button class="pg" onclick="goPage(${currentPage-1})">السابق</button>`;
+    for(let p=1;p<=pages;p++){
+        if(pages>12&&Math.abs(p-currentPage)>2&&p!==1&&p!==pages){
+            if(p===currentPage-3||p===currentPage+3)h+='<span style="color:var(--muted);padding:4px 6px">…</span>';
+            continue;
+        }
+        h+=`<button class="pg ${p===currentPage?'active':''}" onclick="goPage(${p})">${p}</button>`;
+    }
+    if(currentPage<pages)h+=`<button class="pg" onclick="goPage(${currentPage+1})">التالي</button>`;
+    el.innerHTML=h;
+}
+
+function goPage(p){currentPage=p;renderVideos();window.scrollTo({top:0,behavior:'smooth'});}
+
+/* ══════════════════════════════════════════
+   PANELS
+══════════════════════════════════════════ */
+function showPanel(name) {
+    activePanel=name;
+    ['Videos','Favs','Hidden','Playlists'].forEach(n=>{
+        document.getElementById('panel'+n).classList.toggle('active',n.toLowerCase()===name);
+    });
+    document.getElementById('mainToolbar').style.display=(name==='videos')?'flex':'none';
+    if (name==='favs')      renderFavs();
+    if (name==='hidden')    renderHidden();
+    if (name==='playlists') renderPlaylists();
+}
+
+function openFavTab() {
+    const el=document.querySelector('[data-cat="favs"]');
+    if (el) selectCat(el);
+}
+
+/* ══════════════════════════════════════════
+   FAVORITES
+══════════════════════════════════════════ */
+function toggleFav(videoId,btn) {
+    const idx=favorites.indexOf(videoId);
+    if (idx===-1) {
+        favorites.push(videoId);
+        if(btn){btn.textContent='❤️';btn.classList.add('on');}
+        if(IS_LOCAL) fetch('/api/favorites/add',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({videoId})}).catch(()=>{});
+    } else {
+        favorites.splice(idx,1);
+        if(btn){btn.textContent='🤍';btn.classList.remove('on');}
+        if(IS_LOCAL) fetch('/api/favorites/remove',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({videoId})}).catch(()=>{});
+    }
+    // also keep localStorage as backup
+    localStorage.setItem('mf_favs',JSON.stringify(favorites));
+    updateFavUI();
+}
+
+function toggleModalFav() {
+    toggleFav(currentVid,null);
+    const isFav=favorites.includes(currentVid);
+    const btn=document.getElementById('mFavBtn');
+    btn.textContent=isFav?'❤️ في المفضلة':'⭐ مفضلة';
+    btn.className='mact fav'+(isFav?' on':'');
+}
+
+function updateFavUI() {
+    const n=favorites.length;
+    document.getElementById('favCount').textContent=n;
+    document.getElementById('stFavs').textContent=n;
+    document.getElementById('cnt-favs').textContent=n;
+}
+
+function renderFavs() {
+    const vids=allVideos.filter(v=>favorites.includes(v.videoId));
+    const g=document.getElementById('favGrid');
+    if (!vids.length) {
+        g.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:50px;color:var(--muted)"><div style="font-size:36px;margin-bottom:10px">⭐</div><p>لا توجد فيديوهات في المفضلة</p></div>';
+        return;
+    }
+    g.className='vgrid g3';
+    g.innerHTML=vids.map((v,i)=>buildCard(v,i,true)).join('');
+}
+
+/* ══════════════════════════════════════════
+   HIDDEN VIDEOS
+══════════════════════════════════════════ */
+function hideVideo(videoId, btn) {
+    if (hiddenVideos.includes(videoId)) return; // already hidden
+    hiddenVideos.push(videoId);
+    localStorage.setItem('mf_hidden', JSON.stringify(hiddenVideos));
+    if(IS_LOCAL) fetch('/api/hidden/add',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({videoId})}).catch(()=>{});
+    updateHiddenUI();
+    // animate card out
+    const card = btn?.closest('.vcard');
+    if (card) {
+        card.style.transition = 'opacity .35s, transform .35s, max-height .4s';
+        card.style.opacity = '0';
+        card.style.transform = 'scale(.9)';
+        card.style.overflow = 'hidden';
+        setTimeout(() => {
+            card.style.maxHeight = '0';
+            card.style.marginBottom = '0';
+            card.style.padding = '0';
+            setTimeout(() => card.remove(), 350);
+        }, 300);
+    }
+}
+
+function unhideVideo(videoId) {
+    const idx = hiddenVideos.indexOf(videoId);
+    if (idx !== -1) hiddenVideos.splice(idx, 1);
+    localStorage.setItem('mf_hidden', JSON.stringify(hiddenVideos));
+    if(IS_LOCAL) fetch('/api/hidden/remove',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({videoId})}).catch(()=>{});
+    updateHiddenUI();
+    renderHidden();
+}
+
+function clearAllHidden() {
+    if (!hiddenVideos.length) return;
+    const toUnhide = [...hiddenVideos];
+    hiddenVideos = [];
+    localStorage.setItem('mf_hidden', JSON.stringify(hiddenVideos));
+    if(IS_LOCAL) {
+        toUnhide.forEach(vid =>
+            fetch('/api/hidden/remove',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({videoId:vid})}).catch(()=>{})
+        );
+    }
+    updateHiddenUI();
+    renderHidden();
+    applyAll();
+    renderVideos();
+}
+
+function updateHiddenUI() {
+    const n = hiddenVideos.length;
+    document.getElementById('cnt-hidden').textContent = n;
+    const sh = document.getElementById('stHidden');
+    if (sh) sh.textContent = n;
+}
+
+function renderHidden() {
+    const vids = allVideos.filter(v => hiddenVideos.includes(v.videoId));
+    const g = document.getElementById('hiddenGrid');
+    if (!vids.length) {
+        g.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:50px;color:var(--muted)"><div style="font-size:36px;margin-bottom:10px">🙈</div><p>لا توجد فيديوهات مخفية</p></div>';
+        return;
+    }
+    g.className = 'vgrid g3';
+    g.innerHTML = vids.map((v, i) => {
+        const te = v.title.replace(/"/g,'&quot;').replace(/`/g,"'");
+        const date = fmtDate(v.published);
+        return `<div class="vcard gc hidden-card" style="animation-delay:${i*.03}s">
+            <div class="thumb">
+                <img src="${v.thumb}" alt="" onerror="this.src='https://img.youtube.com/vi/${v.videoId}/hqdefault.jpg'">
+                <div class="play-ov"><div class="play-circle"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+            </div>
+            <div class="cbody">
+                <div class="ctitle">${v.title}</div>
+                <div class="cmeta">${date?`<span>📅 ${date}</span>`:''}</div>
+                <div class="cactions">
+                    <button class="cact red" onclick="openModal('${v.videoId}',\`${te}\`)">▶ مشاهدة</button>
+                    <button class="cact" onclick="unhideVideo('${v.videoId}')">👁 إظهار</button>
+                </div>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+/* ══════════════════════════════════════════
+   PLAYLISTS
+══════════════════════════════════════════ */
+function renderPlaylists() {
+    const g=document.getElementById('plGrid');
+    if (!allPlaylists.length) return;
+    g.innerHTML=allPlaylists.map((pl,i)=>`
+        <div class="plcard" style="animation-delay:${i*.04}s">
+            <div class="pl-thumb">
+                <img src="${pl.thumb||''}" alt="${pl.title.replace(/"/g,'&quot;')}"
+                     onerror="this.src='https://i.ytimg.com/vi/0/hqdefault.jpg'">
+                <div class="pl-cnt">📋 ${pl.count||''}</div>
+            </div>
+            <div class="pl-body">
+                <div class="pl-title">${pl.title}</div>
+                <div class="pl-open"><a href="https://www.youtube.com/playlist?list=${pl.id}" target="_blank">▶ فتح على يوتوب</a></div>
+            </div>
+        </div>`).join('');
+}
+
+/* ══════════════════════════════════════════
+   CUSTOM CATEGORIES (3-DOT MENU)
+══════════════════════════════════════════ */
+// customCatMap: { videoId: categoryKey }
+// userCats: [ { key, label, icon } ]
+let customCatMap = JSON.parse(localStorage.getItem('mf_customcats') || '{}');
+let userCats     = JSON.parse(localStorage.getItem('mf_usercats')   || '[]');
+
+let _pickerVid   = null; // which video is currently in the picker
+
+// Fixed icons pool for new categories
+const ICON_POOL = ['🏅','📌','🎬','🎞️','🎥','🏆','⭐','🔥','💡','🎯','📢','🔴','🟢','🔵','🟡'];
+let _iconIdx = 0;
+
+function openCatPicker(videoId, btn) {
+    _pickerVid = videoId;
+    const picker = document.getElementById('catPicker');
+    // hide new input
+    document.getElementById('cpNewRow').style.display = 'none';
+    document.getElementById('cpNewBtn').style.display = 'flex';
+
+    // build list of all categories (built-in + user-created)
+    const allCats = [
+        ...CAT_RULES.map(c => ({key: c.key, label: c.key, icon: getSbIcon(c.key)})),
+        ...userCats
+    ];
+    const currentCat = customCatMap[videoId];
+    const hasCat = !!currentCat;
+
+    const list = document.getElementById('cpList');
+    list.innerHTML = allCats.map(c => `
+        <div class="cp-item ${currentCat===c.key?'active-cat':''}"
+             onclick="assignCat('${videoId}','${c.key}','${c.label}')">
+            <span class="ci">${c.icon||'📂'}</span>
+            ${c.label}
+            ${currentCat===c.key?'<span style="margin-right:auto;color:var(--accent)">✓</span>':''}
+        </div>`).join('');
+
+    document.getElementById('cpRemoveBtn').style.display = hasCat ? 'flex' : 'none';
+
+    // position picker near button
+    const rect = btn.getBoundingClientRect();
+    picker.classList.add('open');
+    // place below button, avoid overflow
+    let top  = rect.bottom + 6;
+    let left = rect.left;
+    const pw = 220, ph = 350;
+    if (left + pw > window.innerWidth - 10) left = window.innerWidth - pw - 10;
+    if (top  + ph > window.innerHeight - 10) top = rect.top - ph - 6;
+    picker.style.top  = top + 'px';
+    picker.style.left = left + 'px';
+}
+
+function assignCat(videoId, catKey, catLabel) {
+    customCatMap[videoId] = catKey;
+    saveCustomCats();
+    closeCatPicker();
+    // re-assign cat on video object
+    const v = allVideos.find(x => x.videoId === videoId);
+    if (v) v.cat = catKey;
+    applyAll(); renderVideos();
+    buildSidebar(); // update counts
+}
+
+function removeCatFromVideo() {
+    if (!_pickerVid) return;
+    delete customCatMap[_pickerVid];
+    saveCustomCats();
+    closeCatPicker();
+    const v = allVideos.find(x => x.videoId === _pickerVid);
+    if (v) v.cat = detectCat(v.title); // revert to auto
+    applyAll(); renderVideos();
+    buildSidebar();
+}
+
+function showNewCatInput() {
+    document.getElementById('cpNewRow').style.display = 'flex';
+    document.getElementById('cpNewBtn').style.display = 'none';
+    document.getElementById('cpNewInput').value = '';
+    document.getElementById('cpNewInput').focus();
+}
+
+function updateNewCatBtn() {
+    const val = document.getElementById('cpNewInput').value.trim();
+    document.getElementById('cpAddBtn').disabled = !val;
+}
+
+function addNewCategory() {
+    const label = document.getElementById('cpNewInput').value.trim();
+    if (!label) return;
+    const key  = 'user_' + label;
+    const icon = ICON_POOL[_iconIdx % ICON_POOL.length];
+    _iconIdx++;
+    // avoid duplicates
+    if (!userCats.find(c => c.key === key)) {
+        userCats.push({key, label, icon});
+        localStorage.setItem('mf_usercats', JSON.stringify(userCats));
+        addSidebarItem(key, label, icon);
+    }
+    // assign to current video
+    if (_pickerVid) assignCat(_pickerVid, key, label);
+    else closeCatPicker();
+}
+
+function saveCustomCats() {
+    localStorage.setItem('mf_customcats', JSON.stringify(customCatMap));
+    if (IS_LOCAL) {
+        fetch('/api/customcats/save', {
+            method: 'POST',
+            headers: {'Content-Type':'application/json'},
+            body: JSON.stringify({customCatMap, userCats})
+        }).catch(()=>{});
+    }
+}
+
+function closeCatPicker() {
+    document.getElementById('catPicker').classList.remove('open');
+    _pickerVid = null;
+}
+
+// close picker when clicking outside
+document.addEventListener('click', e => {
+    const picker = document.getElementById('catPicker');
+    if (picker.classList.contains('open') && !picker.contains(e.target) &&
+        !e.target.classList.contains('dots-btn')) {
+        closeCatPicker();
+    }
+});
+
+function getSbIcon(key) {
+    const map = {
+        'مباريات':'⚽','تصريحات':'🎤','برامج':'📡','أهداف':'🎯',
+        'حالات تحكيمية':'🟨','كرة الشاطئية':'🏖️','القسم الوطني الأول':'🥇',
+        'القسم الوطني الثاني':'🥈','القسم الممتاز':'🏆','مباريات السد':'🏟️',
+        'المنتخب المغربي':'🇲🇦','2025-2026':'📅','2024-2025':'📅','2023-2024':'📅','مواسم أخرى':'📦',
+    };
+    return map[key] || '📂';
+}
+
+function addSidebarItem(key, label, icon) {
+    // Check if already exists
+    if (document.querySelector(`.sb-item[data-cat="${CSS.escape(key)}"]`)) return;
+    // find the مواسم أخرى section divider or append to last section
+    const dividers = document.querySelectorAll('.sb-divider');
+    const lastSection = dividers[dividers.length - 1];
+    const item = document.createElement('div');
+    item.className = 'sb-item';
+    item.dataset.cat = key;
+    item.innerHTML = `<span class="icon">${icon}</span> ${label}<span class="cnt" id="cnt-${key}">0</span>`;
+    item.onclick = () => selectCat(item);
+    // insert before the last section divider (المواسم section)
+    if (lastSection) lastSection.parentNode.insertBefore(item, lastSection);
+    else document.querySelector('.sidebar').appendChild(item);
+}
+
+function buildSidebar() {
+    // recount categories after manual assignment
+    const counts = {};
+    for (const v of allVideos) {
+        const c = v.cat || 'other';
+        counts[c] = (counts[c] || 0) + 1;
+    }
+    // update all cnt spans
+    document.querySelectorAll('.sb-item[data-cat]').forEach(el => {
+        const cat = el.dataset.cat;
+        const cnt = el.querySelector('.cnt');
+        if (cnt && counts[cat] !== undefined) cnt.textContent = counts[cat];
+    });
+}
+
+// restore user categories in sidebar on load
+function restoreUserCats() {
+    for (const c of userCats) addSidebarItem(c.key, c.label, c.icon);
+}
+
+// apply custom cat assignments to allVideos
+function applyCustomCats() {
+    for (const v of allVideos) {
+        if (customCatMap[v.videoId]) v.cat = customCatMap[v.videoId];
+    }
+}
+
+/* ══════════════════════════════════════════
+   VIEW + SIDEBAR
+══════════════════════════════════════════ */
+function setView(m) {
+    viewMode=m;
+    document.getElementById('vtG').classList.toggle('active',m==='grid');
+    document.getElementById('vtL').classList.toggle('active',m==='list');
+    renderVideos();
+}
+
+function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('open');
+}
+
+/* ══════════════════════════════════════════
+   MODAL + YT PLAYER
+══════════════════════════════════════════ */
+function loadYTApi(){
+    const s=document.createElement('script');
+    s.src='https://www.youtube.com/iframe_api';
+    document.head.appendChild(s);
+}
+window.onYouTubeIframeAPIReady=function(){
+    ytReady=true;
+    if(pendingVid){createPlayer(pendingVid);pendingVid=null;}
+};
+
+function createPlayer(vid){
+    document.getElementById('mVideo').innerHTML='<div id="ytCont" style="width:100%;height:100%;"></div>';
+    ytPlayer=new YT.Player('ytCont',{
+        width:'100%',height:'100%',videoId:vid,
+        playerVars:{autoplay:1,rel:0,modestbranding:1},
+        events:{onError:e=>{
+            if([100,101,150,153].includes(e.data)){closeModal();window.open(`https://www.youtube.com/watch?v=${vid}`,'_blank');}
+        }}
+    });
+}
+
+function openModal(vid,title){
+    currentVid=vid;
+    const v=allVideos.find(x=>x.videoId===vid)||{};
+    document.getElementById('mTitle').textContent=title;
+    document.getElementById('mDate').textContent='📅 '+fmtDate(v.published||'');
+    document.getElementById('mDuration').textContent='⏱ '+(v.duration||'—');
+    document.getElementById('mViews').textContent='👁 '+(v.views||'—');
+    document.getElementById('mYTLink').href=`https://www.youtube.com/watch?v=${vid}`;
+    const isFav=favorites.includes(vid);
+    const mb=document.getElementById('mFavBtn');
+    mb.textContent=isFav?'❤️ في المفضلة':'⭐ مفضلة';
+    mb.className='mact fav'+(isFav?' on':'');
+    document.getElementById('overlay').classList.add('open');
+    document.body.style.overflow='hidden';
+    destroyPlayer();
+    if(ytReady)createPlayer(vid);
+    else{pendingVid=vid;document.getElementById('mVideo').innerHTML=`<iframe src="https://www.youtube.com/embed/${vid}?autoplay=1&rel=0" style="width:100%;height:100%;border:none;" allowfullscreen allow="autoplay;encrypted-media"></iframe>`;}
+}
+
+function closeModal(){
+    document.getElementById('overlay').classList.remove('open');
+    document.body.style.overflow='';
+    destroyPlayer();
+    document.getElementById('mVideo').innerHTML='<div id="ytCont" style="width:100%;height:100%;"></div>';
+}
+function destroyPlayer(){if(ytPlayer&&typeof ytPlayer.destroy==='function'){ytPlayer.destroy();ytPlayer=null;}}
+function closeMOnBg(e){if(e.target===document.getElementById('overlay'))closeModal();}
+function shareVideo(){
+    const url=`https://www.youtube.com/watch?v=${currentVid}`;
+    if(navigator.share)navigator.share({url,title:document.getElementById('mTitle').textContent});
+    else navigator.clipboard?.writeText(url).then(()=>alert('تم نسخ الرابط ✅'));
+}
+
+/* ══════════════════════════════════════════
+   SETUP
+══════════════════════════════════════════ */
+function saveKey(){
+    const key=document.getElementById('setupKey').value.trim();
+    if(!key){document.getElementById('keyStatus').innerHTML='<span style="color:#f55">أدخل المفتاح أولاً</span>';return;}
+    apiKey=key;localStorage.setItem('yt_api_key',key);
+    document.getElementById('keyStatus').innerHTML='<span style="color:#4caf50">✅ جاري الجلب...</span>';
+    setTimeout(()=>{
+        document.getElementById('setupOv').classList.remove('open');
+        document.body.style.overflow='';
+        loadAllWithKey(key);
+    },500);
+}
+function skipSetup(){
+    document.getElementById('setupOv').classList.remove('open');
+    document.body.style.overflow='';
+}
+function refreshData(){
+    if(IS_LOCAL){fetch('/api/refresh').catch(()=>{});setTimeout(fetchFromServer,500);}
+    else if(apiKey)loadAllWithKey(apiKey);
+    else fetchRSS();
+}
+
+/* ══════════════════════════════════════════
+   UTILS
+══════════════════════════════════════════ */
+function showProg(pct,lbl){
+    document.getElementById('progWrap').style.display='block';
+    document.getElementById('progFill').style.width=pct+'%';
+    document.getElementById('progLbl').textContent=lbl;
+}
+function hideProg(){document.getElementById('progWrap').style.display='none';}
+function setGrid(h){document.getElementById('vGrid').innerHTML=h;}
+function fmtDate(pub){
+    if(!pub)return'';
+    if(/ago|week|month|day|year|hour|minute/i.test(pub))return pub;
+    try{return new Date(pub).toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'});}
+    catch{return'';}
+}
+async function fetchTO(url,ms){
+    const ctrl=new AbortController(),tid=setTimeout(()=>ctrl.abort(),ms);
+    try{const r=await fetch(url,{signal:ctrl.signal});clearTimeout(tid);return r;}
+    catch(e){clearTimeout(tid);throw e;}
+}
+function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
+
+window.addEventListener('scroll',()=>document.getElementById('btt').classList.toggle('show',scrollY>400));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+</script>
+</body>
+</html>

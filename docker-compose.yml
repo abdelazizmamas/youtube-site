@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  moroccan_futsal_db:
+    image: postgres:16-alpine
+    container_name: moroccan_futsal_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: moroccan_futsal
+      POSTGRES_USER: futsal_user
+      POSTGRES_PASSWORD: futsal_pass_2024
+    ports:
+      - "5434:5432"   # port 5434 on host to avoid conflict with other databases
+    volumes:
+      - moroccan_futsal_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks:
+      - moroccan_futsal_net
+
+  moroccan_futsal_adminer:
+    image: adminer:latest
+    container_name: moroccan_futsal_adminer
+    restart: unless-stopped
+    ports:
+      - "8081:8080"
+    depends_on:
+      - moroccan_futsal_db
+    networks:
+      - moroccan_futsal_net
+
+volumes:
+  moroccan_futsal_data:
+    name: moroccan_futsal_data
+
+networks:
+  moroccan_futsal_net:
+    name: moroccan_futsal_net
